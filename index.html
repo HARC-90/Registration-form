@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+  <style>
+    
+*
+ {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: url('pexels-karola-g-5477784.jpeg') no-repeat center center; 
+  background-size: cover; 
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;   
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;    
+  background: rgba(0, 0, 0, 0.63);
+  z-index: 0;
+}
+
+
+
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(219, 209, 209, 0.35);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+}
+
+h2 {
+  color: #000000;
+  text-align: center;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.form-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+input,
+button,
+select {
+  font-family: inherit;
+}
+
+.input {
+  background: rgba(19, 17, 17, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #f5e9e9;
+  font-size: 14px;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #6faaff;
+  box-shadow: 0 6px 18px rgba(111, 170, 255, 0.25);
+}
+.input::placeholder {
+  color: #b6abab;
+}
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #000000;
+}
+
+.btn-submit {
+  background: linear-gradient(90deg, #0080e9, #265fc9);
+  color: #ffffff;
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.35);
+  color: #000000;
+}
+
+.error {
+  color: #ff0606;
+  font-size: 13px;
+  margin-top: 6px;
+  display: none;
+}
+
+
+.table-wrap {
+  margin-top: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.20));
+  padding: 12px;
+  border-radius: 12px;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #000000;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 10px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: #000000;
+}
+
+tbody td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+  font-size: 14px;
+  color: #000000;
+}
+
+.action-btn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-right: 6px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.btn-edit {
+  background: rgba(255, 255, 255, 0.45);
+  color: #000000;
+}
+
+.btn-save {
+  background: linear-gradient(90deg, #6faaff, #3a8cff);
+  color: #000000;
+}
+
+.btn-delete {
+  background: rgba(255, 80, 110, 0.95);
+  color: #000000;
+}
+
+td[contenteditable='true'] {
+  outline: 2px dashed rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 720px) {
+  .form-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>REGISTER</h2>
+    <form id="regForm" onsubmit="event.preventDefault(); handleSubmit();">
+      <div class="form-wrap">
+        <input class="input" id="fname" placeholder="First Name" oninput="this.value=this.value.replace(/[^A-Za-z\s]/g,'')" />
+        <input class="input" id="lname" placeholder="Last Name" oninput="this.value=this.value.replace(/[^A-Za-z\s]/g,'')" />
+        <input class="input" id="dob" type="date" />
+        <input class="input" id="email" placeholder="Email ID" />
+        <input class="input" id="mobile" placeholder="Mobile Number" maxlength="11" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        <div></div>
+        <div class="full">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <div class="actions" style="flex:1">
+              <button type="submit" class="btn btn-submit">Submit</button>
+              <button type="reset" class="btn btn-reset" onclick="handleReset()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="error" id="nameError">Please fill both first and last name.</p>
+      <p class="error" id="dobError">Please select your Date of Birth.</p>
+      <p class="error" id="emailError">Enter a valid email address.</p>
+      <p class="error" id="mobileError">Enter a valid 11-digit mobile number.</p>
+    </form>
+    <div class="table-wrap">
+      <h3 style="color:#000000;margin-bottom:10px">Registered Users</h3>
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>Reg No</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+// ------------------------
+// Escape HTML (Security)
+// ------------------------
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  }[m]));
+}
+
+// ------------------------
+// Reset Errors
+// ------------------------
+function handleReset() {
+  document.querySelectorAll('.error').forEach(e => e.style.display = 'none');
+}
+
+// ------------------------
+// Add User to Table
+// ------------------------
+function addUserToTable(fname, lname, email, mobile) {
+  const tbody = document.querySelector('#userTable tbody');
+  const tr = document.createElement('tr');
+  const regNo = tbody.rows.length + 1;
+
+  tr.innerHTML = `
+    <td>${regNo}</td>
+    <td data-field="fname">${escapeHtml(fname)}</td>
+    <td data-field="lname">${escapeHtml(lname)}</td>
+    <td data-field="email">${escapeHtml(email)}</td>
+    <td data-field="mobile">${escapeHtml(mobile)}</td>
+    <td>
+      <button class="action-btn btn-edit" onclick="enterEditMode(this)">Edit</button>
+      <button class="action-btn btn-save" onclick="saveRow(this)">Save</button>
+      <button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+}
+
+// ------------------------
+// Edit Row
+// ------------------------
+function enterEditMode(btn) {
+  const row = btn.closest('tr');
+  row.querySelectorAll("td[data-field]").forEach(td => td.contentEditable = true);
+}
+
+// ------------------------
+// Save Row
+// ------------------------
+function saveRow(btn) {
+  const row = btn.closest('tr');
+  const fname = row.querySelector("[data-field='fname']").textContent.trim();
+  const lname = row.querySelector("[data-field='lname']").textContent.trim();
+  const email = row.querySelector("[data-field='email']").textContent.trim();
+  const mobile = row.querySelector("[data-field='mobile']").textContent.trim();
+
+  if (!fname || !lname) return alert("Name required");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert("Invalid Email");
+  if (!/^[0-9]{11}$/.test(mobile)) return alert("Mobile must be 11 digits");
+
+  row.querySelectorAll("td[data-field]").forEach(td => td.contentEditable = false);
+  alert("Row Updated!");
+}
+
+// ------------------------
+// Delete Row
+// ------------------------
+function deleteRow(btn) {
+  if (!confirm("Delete this record?")) return;
+  btn.closest('tr').remove();
+  reindex();
+}
+
+// Reindex
+function reindex() {
+  document.querySelectorAll('#userTable tbody tr')
+    .forEach((row, i) => row.cells[0].textContent = i + 1);
+}
+
+// ------------------------
+// Form Submit (NO BACKEND)
+// ------------------------
+function handleSubmit() {
+  const fname = fnameInput.value.trim();
+  const lname = lnameInput.value.trim();
+  const dob = dobInput.value;
+  const email = emailInput.value.trim();
+  const mobile = mobileInput.value.trim();
+
+  let valid = true;
+
+  nameError.style.display = (!fname || !lname) ? 'block' : 'none';
+  dobError.style.display = (!dob) ? 'block' : 'none';
+  emailError.style.display = (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ? 'block' : 'none';
+  mobileError.style.display = (!/^[0-9]{11}$/.test(mobile)) ? 'block' : 'none';
+
+  if (document.querySelectorAll('.error[style*="block"]').length) return;
+
+  addUserToTable(fname, lname, email, mobile);
+  document.getElementById("regForm").reset();
+  alert("User Registered Successfully!");
+}
+
+// Inputs
+const fnameInput = document.getElementById('fname');
+const lnameInput = document.getElementById('lname');
+const dobInput = document.getElementById('dob');
+const emailInput = document.getElementById('email');
+const mobileInput = document.getElementById('mobile');
+
+const nameError = document.getElementById('nameError');
+const dobError = document.getElementById('dobError');
+const emailError = document.getElementById('emailError');
+const mobileError = document.getElementById('mobileError');
+
+
+
+
+  </script>
+</body>
+</html>
